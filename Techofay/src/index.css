@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white text-slate-800 font-sans antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-blue-500 text-white font-sans font-semibold px-6 py-3 rounded-full
+           hover:bg-blue-600 transition-all duration-300 hover:shadow-lg hover:shadow-blue-500/25
+           active:scale-95;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border-2 border-blue-500 text-blue-500 font-sans font-semibold
+           px-6 py-3 rounded-full hover:bg-blue-500 hover:text-white transition-all duration-300
+           active:scale-95;
+  }
+
+  .section-tag {
+    @apply inline-flex items-center gap-2 text-blue-500 font-sans font-semibold text-sm tracking-widest uppercase
+           bg-blue-50 border border-blue-100 px-4 py-1.5 rounded-full mb-4;
+  }
+
+  .section-title {
+    @apply font-sans text-4xl md:text-5xl font-semibold text-slate-900 leading-tight;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-xl
+           hover:shadow-slate-200/60 transition-all duration-500 hover:-translate-y-1;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-500 to-blue-400 bg-clip-text text-transparent;
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(27, 61, 232, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(27, 61, 232, 0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .noise {
+    position: relative;
+  }
+
+  .noise::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #1B3DE8; border-radius: 3px; }
+
+/* Selection */
+::selection { background: #c7d7fe; color: #0e1e7c; }
